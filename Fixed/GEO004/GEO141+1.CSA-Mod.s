@@ -7,7 +7,7 @@
 
 % Result   : CounterSatisfiable
 % Output   : Model (Lean 4 development, as comment lines)
-% Verified : Lean 4.35.0 with Mathlib v4.35.0: `sat : TPTP.Satisfiable` compiles against a Statement.lean
+% Verified : Lean 4.36.0 with Mathlib v4.36.0: `sat : TPTP.Satisfiable` compiles against a Statement.lean
 %            generated mechanically from GEO141+1 with the fixed GEO004+0.ax, and depends only on
 %            the axioms propext, Classical.choice, Quot.sound
 % Comments : A countermodel: it satisfies the fixed axioms and the negation of the conjecture

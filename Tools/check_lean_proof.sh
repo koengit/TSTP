@@ -12,14 +12,19 @@ set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 P=$1; PROOF=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); shift 2
 export TPTP=${TPTP:-TPTP}; TPTP=$(cd "$TPTP" && pwd)
-LEAN=${LEAN:-"lean +leanprover/lean4:v4.35.0"}
+LEAN=${LEAN:-"lean +leanprover/lean4:v4.36.0"}
 MATHLIB=$(cd "${MATHLIB:-$HERE/mathlib}" && pwd)
+# LEAN_PATH for Mathlib: a built Mathlib checkout is read directly (nothing in it is touched); a Lake project
+# that requires Mathlib (like Tools/mathlib) is asked with `lake env`
+mathlib_path() { if [ -f "$MATHLIB/.lake/build/lib/lean/Mathlib.olean" ]; then local p=$MATHLIB/.lake/build/lib/lean d
+  for d in "$MATHLIB"/.lake/packages/*/.lake/build/lib/lean; do p=$p:$d; done; echo "$p"
+  else (cd "$MATHLIB" && lake env printenv LEAN_PATH); fi; }
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 python3 "$HERE/tptp2lean.py" "$TPTP/Problems/${P:0:3}/$P.p" > "$W/Statement.lean" || { echo "REJECT: cannot translate problem"; exit 1; }
 for f in "$@"; do cp "$f" "$W/"; done
 cp "$PROOF" "$W/Proof.lean"
 for f in "$W"/*.lean; do [ "$(basename "$f")" = Statement.lean ] || python3 "$HERE/lint_model.py" "$f" || exit 1; done
-LP=.:$(cd "$MATHLIB" && lake env printenv LEAN_PATH)
+LP=.:$(mathlib_path)
 cd "$W"
 $LEAN -o Statement.olean Statement.lean || { echo "REJECT: statement does not compile"; exit 1; }
 SH=$(sha256sum Statement.olean Statement.lean)   # must be unchanged after compiling the proof
@@ -32,7 +37,7 @@ out=$(LEAN_PATH=$LP $LEAN -o Proof.olean Proof.lean 2>&1)
 echo "$out" | grep -q error && { echo "$out" | grep -A10 error | head -30; echo "REJECT: proof does not compile"; exit 1; }
 [ "$(sha256sum Statement.olean Statement.lean)" = "$SH" ] || { echo "REJECT: compiling the proof changed the statement"; exit 1; }
 # kernel replay with leanchecker (shipped with the Lean toolchain; LEANCHECKER=none skips)
-LEANCHECKER=${LEANCHECKER:-"leanchecker +leanprover/lean4:v4.35.0"}
+LEANCHECKER=${LEANCHECKER:-"leanchecker +leanprover/lean4:v4.36.0"}
 KREPLAY="not run (LEANCHECKER=none)"
 if [ "$LEANCHECKER" != none ]; then
   for m in Statement $(for f in "$@"; do basename "$f" .lean; done) Proof; do

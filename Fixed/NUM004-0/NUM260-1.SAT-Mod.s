@@ -7,7 +7,7 @@
 
 % Result   : Satisfiable
 % Output   : Model (Lean 4 development, as comment lines)
-% Verified : Lean 4.35.0 with Mathlib v4.35.0: `sat : TPTP.Satisfiable1` compiles against a Statement.lean
+% Verified : Lean 4.36.0 with Mathlib v4.36.0: `sat : TPTP.Satisfiable1` compiles against a Statement.lean
 %            generated mechanically from the problem with the fixed NUM004-0.ax, and depends only on
 %            the axioms propext, Classical.choice, Quot.sound
 % Comments : With the fixed rest_of4 the axioms do not imply this conjecture: the NBG model of the other Quaife models, extended to all NUM004-0 symbols, satisfies the axioms and the negated conjecture (see attempts/NUM004_FIXED.md in the project for the choice of the free symbols). In TPTP v10.0.0 the problem is settled only through the inconsistency of SET004-0 + SET004-1 + NUM004-0.
@@ -340,7 +340,7 @@
 %          fun h x hx hxc => hx (h x hxc)⟩
 %
 % theorem union_eq {X Y : C} : n_union X Y = X ∪ Y := by
-%   ext c; simp [n_union, n_complement, n_intersection]; tauto
+%   ext c; simp [n_union, n_complement, n_intersection] <;> tauto
 %
 % theorem successor_S (a : Z) : n_successor (S a) = S (insert a a) := by
 %   ext c; simp only [n_successor, union_eq, Set.mem_union, mem_sgl_S, mem_S, ZFSet.mem_insert_iff]

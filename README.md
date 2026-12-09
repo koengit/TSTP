@@ -162,14 +162,14 @@ The script extracts the model (`Tools/extract_lean.sh`), translates the problem 
 symbols, and `Satisfiable` = there is such a structure satisfying all clauses/formulae, including the
 negated conjecture; the implicit TPTP axioms are included, i.e. distinct numbers and distinct "double-quoted"
 objects denote different elements), rejects constructs that could bypass the check (`Tools/lint_model.py`),
-compiles both with Lean 4.35.0, checks that compiling the model did not change the statement (hash), replays
+compiles both with Lean 4.36.0, checks that compiling the model did not change the statement (hash), replays
 the statement and the model through Lean's kernel (`leanchecker`, shipped with the Lean toolchain), and
 prints the axioms that `sat` depends on (only `propext`, `Classical.choice` and `Quot.sound` are accepted).
 The kernel replay matters: a declaration added with kernel checking switched off can make `#print axioms`
 report "no axioms" for a proof of `False`, and only the replay catches it. All published models pass all
 of these checks. Models that import Mathlib need
-Mathlib v4.35.0: run `lake exe cache get` once in `Tools/mathlib` (or point `MATHLIB` at a built
-Mathlib project).
+Mathlib v4.36.0: run `lake exe cache get` once in `Tools/mathlib` (or point `MATHLIB` at a built
+Mathlib v4.36.0 checkout or project).
 
 ## Checking the proofs: what you need
 
@@ -236,18 +236,18 @@ Files in `Tools/`:
 | `extract_lean.sh` | prints the Lean source embedded in a solution file |
 | `check_lean_proof.sh` | checks a Lean proof that a problem has no model (used for the Ramsey problems, `Lean/Ramsey/`) |
 | `tptp2lean.py`, `tptp.py` | translate the TPTP problem into `Statement.lean` (TPTP parser included) |
-| `mathlib/` | Lake project pinning Mathlib v4.35.0 (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`) |
+| `mathlib/` | Lake project pinning Mathlib v4.36.0 (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`) |
 
 External requirements:
 
 * **Python 3** (standard library only).
 * **TPTP v10.0.0**, with `$TPTP` pointing at it. `tptp2lean.py` runs `$TPTP/Scripts/tptp4X`
   (shipped with the TPTP distribution) to expand `include`s.
-* **Lean 4.35.0**, e.g. through [elan](https://github.com/leanprover/elan); the checker calls
-  `lean +leanprover/lean4:v4.35.0` (override with `LEAN=...`).
-* **Mathlib v4.35.0**, only for models with `import Mathlib`: run `lake exe cache get` once in
+* **Lean 4.36.0**, e.g. through [elan](https://github.com/leanprover/elan); the checker calls
+  `lean +leanprover/lean4:v4.36.0` (override with `LEAN=...`).
+* **Mathlib v4.36.0**, only for models with `import Mathlib`: run `lake exe cache get` once in
   `Tools/mathlib` (downloads about 5 GB of prebuilt files), or set `MATHLIB` to an existing
-  Lake project with that Mathlib version built.
+  Lake project or Mathlib checkout with that Mathlib version built.
 
 All 140 models were checked with these tools. Most take seconds; the
 largest, [GRP738-1](https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GRP/GRP738-1.p) (a 32-element loop checked by `decide`), takes about 2.5 minutes and 11 GB of memory in Lean; its finite interpretation (`SAT-FMo`) is checked by `Tools/check_finite_model.py` in under a second, so for the finite models the table is the cheaper primary certificate and Lean the second, independent check.

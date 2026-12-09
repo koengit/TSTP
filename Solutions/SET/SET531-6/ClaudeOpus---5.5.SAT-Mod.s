@@ -7,7 +7,7 @@
 
 % Result   : Satisfiable
 % Output   : Model (Lean 4 development, as comment lines)
-% Verified : Lean 4.35.0 with Mathlib v4.35.0: `sat : TPTP.Satisfiable` (or Satisfiable1) compiles
+% Verified : Lean 4.36.0 with Mathlib v4.36.0: `sat : TPTP.Satisfiable` (or Satisfiable1) compiles
 %            against a Statement.lean generated mechanically from the TPTP file, and depends only on
 %            the axioms propext, Classical.choice, Quot.sound
 % Status   : SUGGESTED CHANGE: Unknown -> Satisfiable (TPTP v10.0.0 status is Unknown; this file
@@ -355,7 +355,7 @@
 %          fun h x hx hxc => hx (h x hxc)⟩
 %
 % theorem union_eq {X Y : C} : n_union X Y = X ∪ Y := by
-%   ext c; simp [n_union, n_complement, n_intersection]; tauto
+%   ext c; simp [n_union, n_complement, n_intersection] <;> tauto
 %
 % theorem successor_S (a : Z) : n_successor (S a) = S (insert a a) := by
 %   ext c; simp only [n_successor, union_eq, Set.mem_union, mem_sgl_S, mem_S, ZFSet.mem_insert_iff]

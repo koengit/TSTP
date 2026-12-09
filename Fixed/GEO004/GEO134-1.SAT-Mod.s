@@ -7,7 +7,7 @@
 
 % Result   : Satisfiable
 % Output   : Model (Lean 4 development, as comment lines)
-% Verified : Lean 4.35.0 with Mathlib v4.35.0: `sat : TPTP.Satisfiable` compiles against a Statement.lean
+% Verified : Lean 4.36.0 with Mathlib v4.36.0: `sat : TPTP.Satisfiable` compiles against a Statement.lean
 %            generated mechanically from GEO134-1 with the fixed GEO004+0.ax, and depends only on
 %            the axioms propext, Classical.choice, Quot.sound
 % Comments : The fixed axioms are consistent. Domain Q; each element is a rational point, a closed rational
