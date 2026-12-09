@@ -178,6 +178,12 @@ TPTP=/path/to/TPTP EPROVER=/path/to/eprover VAMPIRE=/path/to/vampire \
   Tools/check_proof.py PROBLEM Solutions/DOM/PROBLEM/ClaudeOpus---5.5.XXX-Ref.s [--jobs N]
 ```
 
+What it needs (none of it is in this repository): Python 3; the TPTP v10.0.0 library
+([tptp.org](https://www.tptp.org/TPTP/Distribution/), unpack and run `TPTP2X/tptp2X_install` so that
+`Scripts/tptp4X` exists); E 3.2.5 ([eprover.org](https://www.eprover.org)); optionally Vampire 5.1.0
+([release v5.1.0](https://github.com/vprover/vampire/releases)) as the fallback for steps E does not prove.
+For an independent check with GDV, see [TPTPWorld/GDV](https://github.com/TPTPWorld/GDV) or SystemOnTSTP.
+
 It normalises the problem and the derivation with `tptp4X -x -umachine`, checks every leaf against the
 problem formula it names, checks every definition (fresh symbol, right shape, not circular, no free
 variables), and proves every lemma step from its parents with E (Vampire as a fallback), in parallel. It
